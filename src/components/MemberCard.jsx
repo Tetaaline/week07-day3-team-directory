@@ -1,4 +1,5 @@
 import StatusBadge from "./StatusBadge.jsx"
+import ActionButton from "./ActionButton.jsx"
 
 function MemberCard({ name, role = "Team member", city = "Kigali", available, skills = [], onSelect }) {
   return (
@@ -11,13 +12,11 @@ function MemberCard({ name, role = "Team member", city = "Kigali", available, sk
         {role} · {city}
       </p>
       <p className="text-sm">{skills.length > 0 ? skills.join(", ") : "No skills listed yet"}</p>
-      <button
-        type="button"
-        onClick={onSelect}
-        className="mt-auto rounded bg-blue-600 px-3 py-1 text-sm text-white hover:bg-blue-700"
-      >
-        View profile
-      </button>
+      <div className="mt-auto">
+        <ActionButton onClick={onSelect} aria-label={`View profile of ${name}`}>
+          View profile
+        </ActionButton>
+      </div>
     </article>
   )
 }
