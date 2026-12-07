@@ -10,6 +10,8 @@ function TeamDirectory() {
   // filter makes a new array, so team itself is never changed
   const totalCount = team.length
   const availableCount = team.filter((member) => member.available).length
+  const frontendTeam = team.filter((member) => member.team === "Frontend")
+  const backendTeam = team.filter((member) => member.team === "Backend")
 
   return (
     <div className="space-y-6">
@@ -19,6 +21,14 @@ function TeamDirectory() {
 
       <Panel title="All team members">
         <MemberGrid members={team} onSelect={handleSelect} />
+      </Panel>
+
+      <Panel title="Frontend">
+        <MemberGrid members={frontendTeam} onSelect={handleSelect} />
+      </Panel>
+
+      <Panel title="Backend">
+        <MemberGrid members={backendTeam} onSelect={handleSelect} />
       </Panel>
     </div>
   )
